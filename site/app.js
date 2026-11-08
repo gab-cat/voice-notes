@@ -446,7 +446,7 @@
 	// is transcribed (Listening) and Settings. Nothing leaves the page, and a
 	// transcription takes seconds instead of half a minute.
 
-	const APP_VERSION = "0.2.3";
+	const APP_VERSION = "0.2.4";
 	let appVersion = APP_VERSION;
 	/** Seconds the end of the listening scene takes (Listening.tsx IMPLODE_S). */
 	const IMPLODE_S = 1.05;
