@@ -131,6 +131,26 @@ html {
 	background: rgb(var(--bg));
 }
 
+/* Lenis (smooth scroll) base styles, from lenis@1.3.11/dist/lenis.css */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+html.lenis {
+	scroll-behavior: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+	overflow: clip;
+}
+.lenis [data-lenis-prevent],
+.lenis .vn-scroll,
+.lenis .vn-msgs {
+	overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+	pointer-events: none;
+}
+
 body {
 	margin: 0;
 	font-synthesis: none;

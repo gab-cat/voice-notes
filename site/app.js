@@ -12,6 +12,30 @@
 	const esc = (s) =>
 		String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+	// ── Smooth scroll (Lenis). Native scroll when motion is reduced. ──────────
+
+	let lenis = null;
+	const NAV_OFFSET = -88; // matches scroll-padding-top in styles.css
+
+	function smoothScroll() {
+		if (reduced || typeof window.Lenis !== "function") return;
+		lenis = new window.Lenis({
+			autoRaf: true,
+			lerp: 0.1,
+			smoothWheel: true,
+			anchors: { offset: NAV_OFFSET },
+			// The demo window has its own scrolling lists, chat and code blocks.
+			prevent: (node) => node.closest?.(".vn-scroll, .vn-msgs, .vn-chips, .cmd, [data-lenis-prevent]") != null,
+		});
+		window.vnLenis = lenis;
+	}
+
+	function scrollToEl(el) {
+		if (!el) return;
+		if (lenis) lenis.scrollTo(el, { offset: NAV_OFFSET });
+		else el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+	}
+
 	// Shared with hero.js: how loud the voice note is right now (0..1).
 	window.vnLevel = 0;
 
@@ -323,7 +347,7 @@
 		hero.bars = $$("i", wave);
 		$("#hn-play").addEventListener("click", () => toggleHero());
 		$("#nav-status").addEventListener("click", () => {
-			$("#hero").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+			scrollToEl($("#hero"));
 			toggleHero(true);
 		});
 		wave.addEventListener("click", (e) => {
@@ -2779,6 +2803,7 @@
 	}
 
 	function init() {
+		smoothScroll();
 		paintIcons();
 		buildHero();
 		buildDemo();
