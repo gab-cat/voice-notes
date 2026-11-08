@@ -51,13 +51,13 @@ function rand() {
 	return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
-// ── Glyph: seven bars, the silhouette of the old icon, a little taller ─────
+// ── Glyph: nine bars across the full width of the icon ────────────────────
 
-const BARS = [5, 9, 15, 11, 13, 7, 3]; // heights in cells, odd so they centre
+const BARS = [3, 5, 9, 15, 11, 13, 7, 5, 3]; // heights in cells, odd so they centre
 const lit = new Map<string, number>(); // "col,row" -> distance from the middle row, 0..1
 
 BARS.forEach((h, i) => {
-	const col = (i - 3) * 2; // a gap column between bars
+	const col = (i - (BARS.length - 1) / 2) * 2; // a gap column between bars
 	const half = (h - 1) / 2;
 	for (let row = -half; row <= half; row++) lit.set(`${col},${row}`, Math.abs(row) / 7);
 });
