@@ -1,5 +1,6 @@
 // Renders assets/logo.svg into icon.iconset (the macOS app icon Electrobun
-// picks up by default). Same approach as Focus Timer.
+// picks up by default) and the site's icons. Same approach as Focus Timer.
+// assets/logo.svg itself comes from scripts/build-logo.ts.
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -27,3 +28,14 @@ for (const { name, px } of SIZES) {
 	await sharp(svg, { density: 384 }).resize(px, px).png({ compressionLevel: 9 }).toFile(join(ICONSET_DIR, name));
 }
 console.log(`Iconset written to ${ICONSET_DIR}`);
+
+const SITE = [
+	{ name: "icon-512.png", px: 512 },
+	{ name: "icon-256.png", px: 256 },
+	{ name: "apple-touch-icon.png", px: 180 },
+	{ name: "favicon-64.png", px: 64 },
+];
+for (const { name, px } of SITE) {
+	await sharp(svg, { density: 384 }).resize(px, px).png({ compressionLevel: 9 }).toFile(join(ROOT, "site", "assets", name));
+}
+console.log("Site icons written to site/assets");

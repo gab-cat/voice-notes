@@ -7,6 +7,7 @@
     "postinstall": "bun run scripts/ensure-electrobun-cli.ts",
     "ensure-cli": "bun run scripts/ensure-electrobun-cli.ts",
     "tray-icon": "bun run scripts/build-tray-icon.ts",
+    "logo": "bun run scripts/build-logo.ts",
     "icons": "bun run scripts/build-icons.ts",
     "start": "bun run ensure-cli && vite build && electrobun dev",
     "dev": "bun run ensure-cli && vite build && electrobun dev --watch",
